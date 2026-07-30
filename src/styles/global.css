@@ -26,6 +26,8 @@
   --status-partial-rgb: 255, 199, 89;
   --status-mismatch: #ff647c;
   --status-mismatch-rgb: 255, 100, 124;
+  --status-unfilled: #8b96ad;
+  --status-unfilled-rgb: 139, 150, 173;
   --shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.42);
   --header-height: 78px;
 }
@@ -55,6 +57,8 @@
   --status-partial-rgb: 184, 120, 0;
   --status-mismatch: #d9425a;
   --status-mismatch-rgb: 217, 66, 90;
+  --status-unfilled: #69748b;
+  --status-unfilled-rgb: 105, 116, 139;
   --shadow-lg: 0 28px 70px rgba(32, 47, 79, 0.17);
 }
 

@@ -1,10 +1,11 @@
-import { ArrowDown, CheckCircle2, Gauge, ShieldAlert, Sparkles, UsersRound } from 'lucide-react'
+import { ArrowDown, CheckCircle2, CircleDashed, Gauge, ShieldAlert, Sparkles, UsersRound } from 'lucide-react'
 
 const statItems = [
   { key: 'total', label: '嘉宾数量', icon: UsersRound, suffix: '位' },
   { key: 'matches', label: '三观符合', icon: CheckCircle2, suffix: '位' },
   { key: 'partials', label: '基本符合', icon: ShieldAlert, suffix: '位' },
   { key: 'mismatches', label: '不符合', icon: ShieldAlert, suffix: '位' },
+  { key: 'unfilled', label: '三观未填写', icon: CircleDashed, suffix: '位' },
 ]
 
 function HeroStats({ currentSeason, stats }) {

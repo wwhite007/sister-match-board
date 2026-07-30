@@ -14,6 +14,11 @@ export const VALUES_STATUS = {
     shortLabel: '未通过',
     description: '止于三观筛选阶段',
   },
+  unfilled: {
+    label: '未填写',
+    shortLabel: '待补充',
+    description: '三观评价暂未填写',
+  },
 }
 
-export const getValuesStatus = (status) => VALUES_STATUS[status] ?? VALUES_STATUS.mismatch
+export const getValuesStatus = (status) => VALUES_STATUS[status] ?? VALUES_STATUS.unfilled

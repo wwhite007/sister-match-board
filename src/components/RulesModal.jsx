@@ -1,4 +1,4 @@
-import { ArrowDown, CheckCircle2, CircleAlert, Equal, ShieldX } from 'lucide-react'
+import { ArrowDown, CheckCircle2, CircleAlert, CircleDashed, Equal, ShieldX } from 'lucide-react'
 import ModalShell from './ModalShell.jsx'
 
 const rules = [
@@ -6,6 +6,7 @@ const rules = [
   '三观符合时完整进入三维评分。',
   '三观基本符合时条件性进入三维评分，并保留观察提示。',
   '三观不符合时停止后续评分。',
+  '三观未填写时允许暂存已有数据，但会显示待补充提示。',
   '颜值、家境、能力当前采用等权平均。',
   '分数只表示当前阶段的观察结果。',
 ]
@@ -37,6 +38,10 @@ function RulesModal({ onClose }) {
           <div className="rules-branch rules-branch--mismatch">
             <ShieldX aria-hidden="true" />
             <div><strong>不符合</strong><span>停止后续评估</span></div>
+          </div>
+          <div className="rules-branch rules-branch--unfilled">
+            <CircleDashed aria-hidden="true" />
+            <div><strong>未填写</strong><span>暂存数据，等待补充</span></div>
           </div>
         </div>
       </div>
