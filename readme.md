@@ -1,3 +1,5 @@
+# 项目url:
+https://match-archive-production.up.railway.app/sister-match-board/
 # MATCH ARCHIVE
 
 虚拟嘉宾匹配系统现已升级为完整的 React + Vite、Node.js + Express、SQLite 应用。所有嘉宾数据和管理功能均需要管理员登录，浏览器只保留主题偏好，不保存密码、登录令牌或嘉宾数据。
