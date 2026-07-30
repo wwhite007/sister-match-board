@@ -2112,6 +2112,8 @@
 .form-grid { display: grid; gap: 12px; }
 .form-grid--three { grid-template-columns: 1.3fr 0.7fr 0.8fr; }
 .form-field { display: grid; gap: 8px; }
+.form-field input[list] { padding-right: 34px; }
+.form-field input[list]::-webkit-calendar-picker-indicator { opacity: 0.72; cursor: pointer; }
 
 .values-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
 .values-option { --option-color: var(--status-unfilled); --option-rgb: var(--status-unfilled-rgb); position: relative; display: block; min-height: 76px; padding: 13px; border: 1px solid var(--line); border-radius: 12px; color: var(--text-muted); background: rgba(var(--option-rgb), 0.02); cursor: pointer; transition: border-color 180ms ease, background 180ms ease, transform 180ms ease; }

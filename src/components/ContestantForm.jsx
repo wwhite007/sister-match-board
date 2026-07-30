@@ -30,11 +30,12 @@ const createInitialValues = (contestant) => ({
   },
 })
 
-function ContestantForm({ mode, contestant, onSave, onClose }) {
+function ContestantForm({ mode, contestant, seasonOptions = [], onSave, onClose }) {
   const [values, setValues] = useState(() => createInitialValues(contestant))
   const [error, setError] = useState('')
   const [isSaving, setIsSaving] = useState(false)
   const titleId = useMemo(() => `contestant-form-${mode}-${contestant?.id || 'new'}`, [contestant?.id, mode])
+  const seasonListId = `${titleId}-season-options`
 
   const updateScore = (key, value) => {
     setValues((current) => ({ ...current, scores: { ...current.scores, [key]: value } }))
@@ -111,7 +112,18 @@ function ContestantForm({ mode, contestant, onSave, onClose }) {
             </label>
             <label className="form-field">
               <span>赛季 <em>可选</em></span>
-              <input type="text" value={values.season} onChange={(event) => setValues((current) => ({ ...current, season: event.target.value }))} placeholder="例如 S3" />
+              <input
+                type="text"
+                list={seasonOptions.length > 0 ? seasonListId : undefined}
+                value={values.season}
+                onChange={(event) => setValues((current) => ({ ...current, season: event.target.value }))}
+                placeholder="选择已有赛季或输入新赛季"
+              />
+              {seasonOptions.length > 0 && (
+                <datalist id={seasonListId}>
+                  {seasonOptions.map((season) => <option value={season} key={season} />)}
+                </datalist>
+              )}
             </label>
           </div>
         </section>

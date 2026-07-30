@@ -239,6 +239,7 @@ function DashboardPage({ user, theme, onThemeChange, onSessionExpired, onLogout 
         <ContestantForm
           mode={formState.mode}
           contestant={formState.contestant}
+          seasonOptions={seasons.filter((season) => season !== UNASSIGNED_SEASON)}
           onSave={handleSave}
           onClose={() => setFormState(null)}
         />
