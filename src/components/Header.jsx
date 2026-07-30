@@ -1,7 +1,7 @@
-import { BookOpenText, Orbit } from 'lucide-react'
+import { BookOpenText, LogOut, Orbit, Plus, ShieldCheck } from 'lucide-react'
 import ThemeToggle from './ThemeToggle.jsx'
 
-function Header({ currentSeason, theme, onThemeChange, onRulesOpen }) {
+function Header({ currentSeason, user, theme, isLoggingOut, onThemeChange, onRulesOpen, onAdd, onLogout }) {
   return (
     <header className="site-header">
       <div className="header-inner">
@@ -14,6 +14,9 @@ function Header({ currentSeason, theme, onThemeChange, onRulesOpen }) {
         </a>
 
         <div className="header-actions">
+          <div className="admin-chip" title={`已登录：${user?.username || 'admin'}`}>
+            <ShieldCheck size={15} aria-hidden="true" /><span>{user?.username || 'admin'}</span>
+          </div>
           <div className="current-season-chip" aria-label={`当前赛季 ${currentSeason}`}>
             <span>当前赛季</span>
             <strong>{currentSeason}</strong>
@@ -21,6 +24,12 @@ function Header({ currentSeason, theme, onThemeChange, onRulesOpen }) {
           <button className="text-button" type="button" onClick={onRulesOpen}>
             <BookOpenText size={17} aria-hidden="true" />
             <span>评分规则</span>
+          </button>
+          <button className="text-button header-add-button" type="button" onClick={onAdd}>
+            <Plus size={17} aria-hidden="true" /><span>添加嘉宾</span>
+          </button>
+          <button className="icon-button" type="button" onClick={onLogout} disabled={isLoggingOut} aria-label="退出登录" title="退出登录">
+            <LogOut size={18} aria-hidden="true" />
           </button>
           <ThemeToggle theme={theme} onToggle={onThemeChange} />
         </div>

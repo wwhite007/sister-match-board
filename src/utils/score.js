@@ -10,11 +10,15 @@ export const SCORE_DIMENSIONS = [
   { key: 'capability', label: '能力', shortLabel: '能力' },
 ]
 
-export const isSecondStageUnlocked = (valuesStatus) =>
-  valuesStatus === 'match' || valuesStatus === 'partial'
+export const isSecondStageUnlocked = (valuesStatus) => valuesStatus !== 'mismatch'
 
 export const calculateOverallScore = (scores) => {
   if (!scores) return null
+
+  const values = Object.keys(SCORE_WEIGHTS).map((dimension) => scores[dimension])
+  if (values.some((value) => value === null || value === undefined || !Number.isFinite(Number(value)))) {
+    return null
+  }
 
   const total = Object.entries(SCORE_WEIGHTS).reduce(
     (sum, [dimension, weight]) => sum + scores[dimension] * weight,
@@ -39,6 +43,7 @@ export const getSeasonStats = (seasonContestants) => {
     matches: seasonContestants.filter((item) => item.valuesStatus === 'match').length,
     partials: seasonContestants.filter((item) => item.valuesStatus === 'partial').length,
     mismatches: seasonContestants.filter((item) => item.valuesStatus === 'mismatch').length,
+    unfilled: seasonContestants.filter((item) => !item.valuesStatus).length,
     average:
       eligibleScores.length > 0
         ? Number(

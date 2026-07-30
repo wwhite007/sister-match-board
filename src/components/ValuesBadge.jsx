@@ -1,18 +1,20 @@
-import { Check, CircleAlert, ShieldX } from 'lucide-react'
+import { Check, CircleAlert, CircleDashed, ShieldX } from 'lucide-react'
 import { getValuesStatus } from '../utils/values.js'
 
 const icons = {
   match: Check,
   partial: CircleAlert,
   mismatch: ShieldX,
+  unfilled: CircleDashed,
 }
 
 function ValuesBadge({ status, compact = false }) {
-  const statusInfo = getValuesStatus(status)
-  const Icon = icons[status] ?? ShieldX
+  const statusKey = status || 'unfilled'
+  const statusInfo = getValuesStatus(statusKey)
+  const Icon = icons[statusKey] ?? CircleDashed
 
   return (
-    <span className={`values-badge values-badge--${status} ${compact ? 'is-compact' : ''}`}>
+    <span className={`values-badge values-badge--${statusKey} ${compact ? 'is-compact' : ''}`}>
       <Icon size={compact ? 13 : 15} aria-hidden="true" />
       {statusInfo.label}
     </span>
