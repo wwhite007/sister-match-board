@@ -67,6 +67,7 @@
 }
 
 html {
+  font-size: clamp(17px, calc(16px + 0.16vw), 18px);
   scroll-behavior: smooth;
   background: var(--bg);
 }
